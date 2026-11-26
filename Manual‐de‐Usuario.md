@@ -16,7 +16,7 @@ Guía paso a paso para usar la **Calculadora Maestrazo**. Diseñada para leerse 
 6. [📊 Ver tus KPIs](#-ver-tus-kpis)
 7. [📥 Exportar e importar Excel](#-exportar-e-importar-excel)
 8. [📖 Glosario de Términos](#-glosario-de-términos-y-nomenclaturas)
-9. [🔧 Anexo Técnico](#-anexo-técnico)
+9. [🔧 Anexo Técnico: El Ejemplo Original](#-anexo-técnico-el-ejemplo-original)
 
 ---
 
@@ -183,21 +183,99 @@ Sirve para ver si estás mejorando mes a mes.
 
 ---
 
-## 🔧 Anexo Técnico
+## 🔧 Anexo Técnico: El Ejemplo Original
 
-### 📜 Reglas del PDF original
+Esta sección documenta **exactamente** cómo están diseñadas las reglas en el PDF oficial de Sodimac y cómo la App las aplica.
 
-El cálculo sigue las reglas del documento oficial de incentivos Maestrazo.
+### 📊 1. Las Tablas Oficiales (Tal cual vienen en el PDF)
 
-### 🎯 Topes del 100%
+**Tabla A: Premio Base (Según Cumplimiento Ponderado)**
+*El Cumplimiento Ponderado se calcula: (50% Venta Individual) + (50% Venta Grupal).*
 
-> [!IMPORTANT]
-> **B-O** y **VE** tienen un **tope máximo del 100%**.
+| Cumplimiento Ponderado | Premio Base (S/) |
+| :--- | :--- |
+| 90% - 94.9% | S/ 0 |
+| 95% - 99.9% | S/ 100 |
+| 100% - 104.9% | S/ 400 |
+| 105% - 109.9% | S/ 600 |
+| 110% - 114.9% | S/ 750 |
+| **115% - 119.9%** | **S/ 850** |
+| 120% - 124.9% | S/ 950 |
+| 125% - 134.9% | S/ 1,050 |
+| 135% - a más | S/ 1,200 |
 
-### 🚫 Ausencias
+**Tabla B: Factor Multiplicador**
+*Depende del cumplimiento de la Frecuencia de Compra de Clientes Black & Oro (B-O).*
+
+| Cumplimiento Frecuencia B-O | Multiplicador |
+| :--- | :--- |
+| 80% - 99.9% | 1.0 |
+| 100% - 104.9% | 1.1 |
+| 105% - 109.9% | 1.15 |
+| 110% - a más | 1.2 |
+
+---
+
+### 🧮 2. El Problema del PDF (Página 3)
+
+El documento original plantea este escenario:
+*   **Plan de Ventas Tienda:** > 100% (asumimos 101%)
+*   **NPS:** 101%
+*   **NSR:** 101%
+*   **Venta Individual:** 117%
+*   **Venta Grupal (Módulo):** 115%
+*   **Frecuencia de Compra B-O:** 107%
 
 > [!WARNING]
-> Si tus ausencias **superan el límite**, el bono se anula y el resultado es **S/ 0**.
+> **Datos Ocultos y Errores del PDF Original:**
+> 1. **Falta de información:** El problema NO menciona el % de B-O Retail ni el % de VE. Sin embargo, en la resolución aparecen mágicamente: **B-O Retail = 114%** y **VE = 30%**.
+> 2. **Error de Tipeo:** El texto dice que la Frecuencia B-O es 107%. Si miramos la Tabla B, 107% debería dar un multiplicador de **1.15**. Pero en la resolución del PDF usan **1.1** (como si fuera 104%).
+
+---
+
+### 💡 3. La Resolución Paso a Paso (En Lenguaje Humano)
+
+Así es como se calcula el bono, explicado para que cualquiera lo entienda:
+
+#### Paso 1: Los Bonos Fijos de la Tienda
+Estos no dependen de tus ventas personales, sino de cómo le fue a la tienda. Como la tienda superó el 100% en todo, se pagan completos:
+*   Plan Tienda: **S/ 100**
+*   NPS: **S/ 50**
+*   NSR: **S/ 50**
+*   **Total Tienda: S/ 200.00**
+
+#### Paso 2: Tu Nota (Cumplimiento Ponderado)
+Aquí promediamos tus ventas personales.
+*   `(117% * 0.50) + (115% * 0.50) =` **116%**
+*   *¿Qué significa esto?* Que tu nota final es 116%.
+
+#### Paso 3: Buscar el Premio Base
+Vamos a la **Tabla A** y buscamos el 116%. Cae en el rango "115% - 119.9%".
+*   **Premio Base: S/ 850.00**
+
+#### Paso 4: Aplicar el Multiplicador
+*   El PDF original dice que usó un multiplicador de **1.1** (por un error de tipeo que ya explicamos). 
+*   Este multiplicador **afecta a TODO el bono Maestrazo** (tanto a B-O como a VE).
+
+#### Paso 5: Calcular B-O (El 80% del bono)
+*   El PDF usó 114%. Pero ojo, la regla dice que **el tope es 100%**. Así que calculamos con 100%.
+*   `S/ 850 * 100% * 80% * 1.1 =` **S/ 748.00**
+
+#### Paso 6: Calcular VE (El 20% del bono)
+*   El PDF usó 30% (el dato oculto).
+*   `S/ 850 * 30% * 20% * 1.1 =` **S/ 56.10**
+
+#### Paso 7: El Total Final
+Sumamos todo:
+*   Tienda (S/ 200) + B-O (S/ 748) + VE (S/ 56.10) = **S/ 1,004.10**
+
+---
+
+### ✅ ¿Cómo lo Resuelve Nuestra App?
+
+1. En nuestra App, el formulario **te obliga a ingresar** los datos de B-O y VE (para que no haya "datos ocultos").
+2. El código matemático está programado con las tablas exactas. Si tú ingresas 107% en Frecuencia B-O, la App usará el multiplicador **1.15** (haciendo el cálculo más justo y exacto que el PDF).
+3. Si ingresas 114% en B-O Retail, la App automáticamente aplicará el **Tope del 100%** para que el cálculo sea legal.
 
 ---
 
